@@ -86,7 +86,7 @@ int main()
     /////////////////////////On crée la camera et les contrôles/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     Camera cam(width, height);
-    cam.position = glm::vec3(50,50,100);
+    cam.position = glm::vec3(50,50,120);
     cam.horizontalAngle = 3.15f;
     cam.verticalAngle = 0;
 
@@ -133,7 +133,7 @@ int main()
         glm::vec2(0,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0)
     };
 
-    Object murs(faces, uv_buffer_murs, path+"/texture1.jpg");
+    Object murs(faces, uv_buffer_murs, path+"/ressources/texture1.jpg");
 
     ///////// Eau /////////
     vector<glm::vec3> eau = {
@@ -150,7 +150,7 @@ int main()
         glm::vec2(0,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0),
     };
 
-    Object h2o(eau, uv_buffer_eau, path +"/eau.jpg");
+    Object h2o(eau, uv_buffer_eau, path +"/ressources/eau.jpg");
 
     ////// Poissons //////////
 
@@ -272,7 +272,7 @@ int main()
 
     vector<Object*> poissons_obj;
     for (int i=0; i<25; i++){
-        poissons_obj.push_back(new Object (poisson_vertex_buffer, poisson_uv_buffer, path +"/poisson/texture_poisson.png"));
+        poissons_obj.push_back(new Object (poisson_vertex_buffer, poisson_uv_buffer, path +"/ressources/texture_poisson.png"));
     }
 
     /////////////////////////Création de la matrice MVP/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
