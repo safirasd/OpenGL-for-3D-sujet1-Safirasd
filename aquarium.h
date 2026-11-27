@@ -14,7 +14,6 @@ public:
 private:
     glm::vec3 dimensions_aquarium;
     std::vector<Poisson> liste_poissons;
-
 };
 
 #endif // AQUARIUM_H
