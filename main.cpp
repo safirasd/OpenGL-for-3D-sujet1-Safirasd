@@ -13,6 +13,7 @@
 #include "navigationcontrols.h"
 #include "aquarium.h"
 #include "object.h"
+#include "poisson.h"
 
 using namespace std;
 
@@ -66,7 +67,7 @@ int main()
         return -1;
     }
 
-    glEnable(GL_CULL_FACE);
+    // glEnable(GL_CULL_FACE);
 
     /////////////////////////On crée un Renderer/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -85,7 +86,7 @@ int main()
     /////////////////////////On crée la camera et les contrôles/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     Camera cam(width, height);
-    cam.position = glm::vec3(50,50,150);
+    cam.position = glm::vec3(50,50,100);
     cam.horizontalAngle = 3.15f;
     cam.verticalAngle = 0;
 
@@ -93,7 +94,7 @@ int main()
 
     /////////////////////////Création des formes à afficher/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    Aquarium aquarium(25, glm::vec3(100,60,50));
+    Aquarium aquarium(25, glm::vec3(100,55,50));
 
     vector<glm::vec3> faces = {
         glm::vec3(0.0f, 0.0f, 0.0f),
@@ -151,6 +152,129 @@ int main()
 
     Object h2o(eau, uv_buffer_eau, path +"/eau.jpg");
 
+    ////// Poissons //////////
+
+    vector<glm::vec3> poisson_vertex_buffer = {
+        glm::vec3(-0.5f, 1.0f,-0.5f), // triangle 1 : begin
+        glm::vec3(-0.5f, 1.0f, 0.5f),
+        glm::vec3(-0.5f,-1.0f,-0.5f),
+
+        glm::vec3(-0.5f,-1.0f,-0.5f), // triangle 2 : begin
+        glm::vec3(-0.5f, 1.0f, 0.5f),
+        glm::vec3(-0.5f,-1.0f, 0.5f),
+
+        glm::vec3(-0.5f, 1.0f,-0.5f),// triangle 3 : begin
+        glm::vec3(-0.5f,-1.0f,-0.5f),
+        glm::vec3( 0.0f, 0.0f, 0.0f),
+
+        glm::vec3(-0.5f, 1.0f, 0.5f),// triangle 4 : begin
+        glm::vec3(-0.5f, 1.0f,-0.5f),
+        glm::vec3( 0.0f, 0.0f, 0.0f),
+
+        glm::vec3(-0.5f,-1.0f, 0.5f),// triangle 5 : begin
+        glm::vec3(-0.5f, 1.0f, 0.5f),
+        glm::vec3( 0.0f, 0.0f, 0.0f),
+
+        glm::vec3(-0.5f,-1.0f,-0.5f),// triangle 6 : begin
+        glm::vec3(-0.5f,-1.0f, 0.5f),
+        glm::vec3( 0.0f, 0.0f, 0.0f),
+
+        glm::vec3( 0.0f, 0.0f, 0.0f),// triangle 7 : begin
+        glm::vec3( 1.0f, 0.5f,-0.5f),
+        glm::vec3( 1.0f, 0.5f, 0.5f),
+
+        glm::vec3( 0.0f, 0.0f, 0.0f),// triangle 8 : begin
+        glm::vec3( 1.0f, 0.5f, 0.5f),
+        glm::vec3( 1.0f,-0.5f, 0.5f),
+
+        glm::vec3( 0.0f, 0.0f, 0.0f),// triangle 9 : begin
+        glm::vec3( 1.0f,-0.5f, 0.5f),
+        glm::vec3( 1.0f,-0.5f,-0.5f),
+
+        glm::vec3( 0.0f, 0.0f, 0.0f),// triangle 10 : begin
+        glm::vec3( 1.0f,-0.5f,-0.5f),
+        glm::vec3( 1.0f, 0.5f,-0.5f),
+
+        glm::vec3( 1.0f, 0.5f, 0.5f),// triangle 11 : begin
+        glm::vec3( 1.0f, 0.5f,-0.5f),
+        glm::vec3( 2.0f, 0.0f, 0.0f),
+
+        glm::vec3( 1.0f, 0.5f, 0.5f),// triangle 12 : begin
+        glm::vec3( 2.0f, 0.0f, 0.0f),
+        glm::vec3( 1.0f,-0.5f, 0.5f),
+
+        glm::vec3( 1.0f,-0.5f, 0.5f),// triangle 13 : begin
+        glm::vec3( 2.0f, 0.0f, 0.0f),
+        glm::vec3( 1.0f,-0.5f,-0.5f),
+
+        glm::vec3( 1.0f,-0.5f,-0.5f),// triangle 14 : begin
+        glm::vec3( 2.0f, 0.0f, 0.0f),
+        glm::vec3( 1.0f, 0.5f,-0.5f)
+    };
+
+    vector<glm::vec2> poisson_uv_buffer = {
+        glm::vec2(0.0f,  0.0f), // triangle 1 : begin
+        glm::vec2(0.25f, 0.0f),
+        glm::vec2(0.0f,  0.25f),
+
+        glm::vec2(0.0f,  0.25f), // triangle 2 : begin
+        glm::vec2(0.25f, 0.0f),
+        glm::vec2(0.25f, 0.25f),
+
+        glm::vec2(0.0f,  0.0f), // triangle 3 : begin
+        glm::vec2(0.0f,  0.25f),
+        glm::vec2(0.25f, 0.125f),
+
+        glm::vec2(0.0f,  0.25f), // triangle 4 : begin
+        glm::vec2(0.0f,  0.0f),
+        glm::vec2(0.25f, 0.125f),
+
+        glm::vec2(0.0f,  0.0f), // triangle 5 : begin
+        glm::vec2(0.0f,  0.25f),
+        glm::vec2(0.25f, 0.125f),
+
+        glm::vec2(0.0f,  0.25f), // triangle 6 : begin
+        glm::vec2(0.0f,  0.0f),
+        glm::vec2(0.25f, 0.125f),
+
+        glm::vec2(0.0f,  0.125f), // triangle 7 : begin
+        glm::vec2(0.25f, 0.0f),
+        glm::vec2(0.25f, 0.25f),
+
+        glm::vec2(0.73f, 0.125f), // triangle 8 : begin
+        glm::vec2(1.0f,  0.0f),
+        glm::vec2(1.0f,  0.25f),
+
+        glm::vec2(0.0f,  0.125f), // triangle 9 : begin
+        glm::vec2(0.25f, 0.25f),
+        glm::vec2(0.25f, 0.0f),
+
+        glm::vec2(0.73f, 0.125f), // triangle 10 : begin
+        glm::vec2(1.0f,  0.25f),
+        glm::vec2(1.0f,  0.0f),
+
+        glm::vec2(0.0f,  0.25f), // triangle 11 : begin
+        glm::vec2(0.0f,  0.0f),
+        glm::vec2(0.25f, 0.125f),
+
+        glm::vec2(0.0f,  0.73f), // triangle 12 : begin
+        glm::vec2(0.25f, 0.875f),
+        glm::vec2(0.0f,  1.0f),
+
+        glm::vec2(0.0f,  0.25f), // triangle 13 : begin
+        glm::vec2(0.0f,  0.0f),
+        glm::vec2(0.25f, 0.125f),
+
+        glm::vec2(0.0f,  1.0f), // triangle 14 : begin
+        glm::vec2(0.25f, 0.875f),
+        glm::vec2(0.0f,  0.73f),
+    };
+
+    vector<Object*> poissons_obj;
+    for (int i=0; i<25; i++){
+        poissons_obj.push_back(new Object (poisson_vertex_buffer, poisson_uv_buffer, path +"/poisson/texture_poisson.png"));
+    }
+
     /////////////////////////Création de la matrice MVP/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     cam.computeMatrices(width, height);
@@ -186,6 +310,13 @@ int main()
 
         aquarium.update();
 
+        vector<Poisson> liste_poissons=aquarium.get_poissons();
+        for (int i=0; i<25; i++){
+            poissons_obj[i]->position = liste_poissons[i].get_position();
+            glm::vec3 vit = liste_poissons[i].get_vitesse();
+            poissons_obj[i]->rotationAngles.y = atan2(vit.x, vit.z);
+        }
+
         //// controle souris /////
         controls.update(deltaTime, &shader);
         cam.computeMatrices(width, height);
@@ -204,12 +335,19 @@ int main()
         h2o.SetMVP(vp, shader);
         renderer.Draw(va, h2o, shader);
 
+        for (int i=0; i<25; i++){
+            poissons_obj[i]->SetMVP(vp, shader);
+            renderer.Draw(va, *poissons_obj[i], shader);
+        }
+
         ////////////////Partie rafraichissement de l'image et des évènements///////////////
         //Swap buffers : frame refresh
         glfwSwapBuffers(window);
         //get the events
         glfwPollEvents();
     }
+    for (int i=0; i<25; i++) delete poissons_obj[i];
+
     glfwTerminate();
 
     return 0;
