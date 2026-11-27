@@ -3,7 +3,7 @@
 #include <glm/glm.hpp>
 #include "iostream"
 
-Aquarium::Aquarium(int n, glm::vec3 dimensions_aquarium):dimensions_aquarium(dimensions_aquarium){
+Aquarium::Aquarium(int n, glm::vec3 (dimensions_aquarium)):dimensions_aquarium(dimensions_aquarium){
     this->liste_poissons = std::vector<Poisson>();
     std::random_device rd;  // Will be used to obtain a seed for the random number engine
     std::mt19937 gen(rd()); // Standard mersenne_twister_engine seeded with rd()
