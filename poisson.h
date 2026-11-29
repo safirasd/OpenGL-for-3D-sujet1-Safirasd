@@ -9,6 +9,8 @@ class Poisson
 {
 public:
     Poisson(glm::vec3 position, glm::vec3 vitesse);
+    static std::vector<glm::vec3> get_vb_poisson();
+    static std::vector<glm::vec2> get_uvb_poisson();
     float distance(Poisson poisson);
     void bouger();
     bool operator==(Poisson& poisson);
@@ -20,6 +22,7 @@ public:
     std::string to_string();
     glm::vec3 get_position();
     glm::vec3 get_vitesse();
+
 
 protected:
     glm::vec3 position;

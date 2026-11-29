@@ -28,6 +28,70 @@ Aquarium::Aquarium(int n, glm::vec3 (dimensions_aquarium)):dimensions_aquarium(d
 glm::vec3 Aquarium::get_dimensions(){
     return this->dimensions_aquarium;
 }
+
+std::vector<glm::vec3> Aquarium::get_murs(){
+    std::vector<glm::vec3> murs = {
+        glm::vec3(0.0f, 0.0f, 0.0f),
+        glm::vec3(0.0f, 0.0f, 50.0f),
+        glm::vec3(100.0f, 0.0f, 50.0f),
+        glm::vec3(0.0f, 0.0f, 0.0f),
+        glm::vec3(100.0f, 0.0f, 50.0f),
+        glm::vec3(100.0f, 0.0f, 0.0f),
+
+        glm::vec3(0.0f, 0.0f, 0.0f),
+        glm::vec3(100.0f, 0.0f, 0.0f),
+        glm::vec3(100.0f, 60.0f, 0.0f),
+        glm::vec3(0.0f, 0.0f, 0.0f),
+        glm::vec3(100.0f, 60.0f, 0.0f),
+        glm::vec3(0.0f, 60.0f, 0.0f),
+
+        glm::vec3(0.0f, 0.0f, 50.0f),
+        glm::vec3(0.0f, 0.0f, 0.0f),
+        glm::vec3(0.0f, 60.0f, 0.0f),
+        glm::vec3(0.0f, 0.0f, 50.0f),
+        glm::vec3(0.0f, 60.0f, 0.0f),
+        glm::vec3(0.0f, 60.0f, 50.0f),
+
+        glm::vec3(100.0f, 60.0f, 0.0f),
+        glm::vec3(100.0f, 0.0f, 50.0f),
+        glm::vec3(100.0f, 60.0f, 50.0f),
+        glm::vec3(100.0f, 0.0f, 0.0f),
+        glm::vec3(100.0f, 0.0f, 50.0f),
+        glm::vec3(100.0f, 60.0f, 0.0f)
+    };
+    return murs;
+}
+
+std::vector<glm::vec2> Aquarium::get_uvb_murs(){
+    std::vector<glm::vec2> uvb_murs = {
+        glm::vec2(0,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0),
+        glm::vec2(0,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0),
+        glm::vec2(0,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0),
+        glm::vec2(0,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0)
+    };
+    return uvb_murs;
+}
+
+std::vector<glm::vec3> Aquarium::get_eau(){
+    std::vector<glm::vec3> eau = {
+        glm::vec3(0.0f, 55.0f, 0.0f),
+        glm::vec3(100.0f, 55.0f, 0.0f),
+        glm::vec3(0.0f, 55.0f, 50.0f),
+        glm::vec3(0.0f, 55.0f, 50.0f),
+        glm::vec3(100.0f, 55.0f, 0.0f),
+        glm::vec3(100.0f, 55.0f, 50.0f)
+    };
+    return eau;
+}
+
+std::vector<glm::vec2> Aquarium::get_uvb_eau(){
+    std::vector<glm::vec2> uvb_eau = {
+        glm::vec2(0,0),glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0)
+    };
+    return uvb_eau;
+}
+
+
 std::vector<Poisson> Aquarium::get_poissons(){
     return this->liste_poissons;
 }

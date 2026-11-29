@@ -23,6 +23,7 @@ add_executable(tp1 main.cpp
     aquarium.cpp poisson.cpp poisson.h
     stb_image.h
     stb_image.cpp
+
 )
 
 target_link_libraries(tp1 glfw GLEW libGLEW.so libGLU.so libGL.so)
