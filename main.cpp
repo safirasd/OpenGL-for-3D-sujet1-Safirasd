@@ -20,6 +20,7 @@ using namespace std;
 
 int main()
 {
+    /////////////////////////////////// Choix du répertoire du projet //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     string path = "/home/said/opengl/tp1safira/OpenGL-for-3D";
     /////////////////////////Initialisation de GLFW/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -124,7 +125,7 @@ int main()
     glfwSetInputMode(window, GLFW_STICKY_KEYS, GL_TRUE);
 
     //On indique la couleur de fond
-    glClearColor(0.0f, 0.0f, 0.4f, 0.0f);
+    glClearColor(0.0f, 0.0f, 0.2f, 0.0f);
 
     //On autorise les tests de profondeur
 
@@ -133,6 +134,15 @@ int main()
 
     float lastTime = glfwGetTime();
     float currentTime, deltaTime;
+
+    /////////// Générateur de nombres aléatoires à chaque lancement du programme pour le suivi des poissons ///////////
+
+    srand(time(nullptr));
+    int rand_num_poisson = std::rand() %25 ;
+    /////////// Création du choix des deux modes de contrôles ///////////
+    bool mode_suivi = false;
+    bool ctrl_enfonce = false;
+
 
     while(glfwGetKey(window, GLFW_KEY_ESCAPE) != GLFW_PRESS && !glfwWindowShouldClose(window)){
 
@@ -143,14 +153,27 @@ int main()
         aquarium.update();
 
         vector<Poisson> liste_poissons=aquarium.get_poissons();
+        if (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS && !ctrl_enfonce){
+            mode_suivi = !mode_suivi;
+        }
+        ctrl_enfonce = (glfwGetKey(window, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS);
+
         for (int i=0; i<25; i++){
             poissons_obj[i]->position = liste_poissons[i].get_position();
-            glm::vec3 vit = liste_poissons[i].get_vitesse();
-            poissons_obj[i]->rotationAngles.y = atan2(vit.x, vit.z);
+            glm::vec3 vitP = liste_poissons[i].get_vitesse();
+            poissons_obj[i]->rotationAngles.y = atan2(vitP.x, vitP.z);
         }
 
-        //// controle souris /////
+        ///////// Switch entre les deux modes de contrôle possibles /////////
+
+        if(mode_suivi){
+            cam.position = liste_poissons[rand_num_poisson].get_position();
+            glm::vec3 vitC = liste_poissons[rand_num_poisson].get_vitesse();
+            cam.horizontalAngle = atan2(vitC.x, vitC.z);
+            cam.verticalAngle = asin(vitC.y);
+        }
         controls.update(deltaTime, &shader);
+
         cam.computeMatrices(width, height);
 
         v = cam.getViewMatrix();
