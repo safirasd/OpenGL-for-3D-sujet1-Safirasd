@@ -1,9 +1,7 @@
-﻿#include <iostream>
-#include <vector>
+﻿#include <vector>
 
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
-#include "glm/glm.hpp"
 
 #include "aquarium.h"
 #include "camera.h"
@@ -13,15 +11,13 @@
 #include "renderer.h"
 #include "shader.h"
 #include "vertexarray.h"
-#include "vertexbuffer.h"
-
 
 using namespace std;
 
 int main()
 {
     /////////////////////////////////// Choix du répertoire du projet //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    string path = "/home/said/opengl/tp1safira/OpenGL-for-3D";
+    string path = "/home/formation/ssaid/opengl/OpenGL-for-3D";
     /////////////////////////Initialisation de GLFW/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     if(!glfwInit()){
@@ -88,7 +84,7 @@ int main()
     /////////////////////////On crée la camera et les contrôles/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     Camera cam(width, height);
-    cam.position = glm::vec3(50,50,120);
+    cam.position = glm::vec3(50,50,150);
     cam.horizontalAngle = 3.15f;
     cam.verticalAngle = 0;
 
@@ -98,7 +94,7 @@ int main()
 
     Aquarium aquarium(25, glm::vec3(100,55,50));
 
-    Object murs(Aquarium::get_murs(), Aquarium::get_uvb_murs(), path+"/ressources/texture1.jpg");
+    Object murs(Aquarium::get_murs(), Aquarium::get_uvb_murs(), path+"/ressources/texture_bois.png");
     Object eau(Aquarium::get_eau(), Aquarium::get_uvb_eau(), path +"/ressources/eau.jpg");
 
     /////////////// Poissons //////////////////////
@@ -130,6 +126,8 @@ int main()
     //On autorise les tests de profondeur
 
     glEnable(GL_DEPTH_TEST);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDepthFunc(GL_LESS);
 
     float lastTime = glfwGetTime();
@@ -184,16 +182,19 @@ int main()
         ////////////////On commence par vider les buffers///////////////
 
         renderer.Clear();
+        shader.setUniform1f("alpha", 1.0f);
         murs.SetMVP(vp, shader);
         renderer.Draw(va, murs, shader);
 
-        eau.SetMVP(vp, shader);
-        renderer.Draw(va, eau, shader);
-
         for (int i=0; i<25; i++){
+            shader.setUniform1f("alpha", 1.0f);
             poissons_obj[i]->SetMVP(vp, shader);
             renderer.Draw(va, *poissons_obj[i], shader);
         }
+
+        shader.setUniform1f("alpha", 0.5f);
+        eau.SetMVP(vp, shader);
+        renderer.Draw(va, eau, shader);
 
         ////////////////Partie rafraichissement de l'image et des évènements///////////////
         //Swap buffers : frame refresh

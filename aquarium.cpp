@@ -67,7 +67,7 @@ std::vector<glm::vec2> Aquarium::get_uvb_murs(){
         glm::vec2(0,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0),
         glm::vec2(0,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0),
         glm::vec2(0,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0),
-        glm::vec2(0,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0)
+        glm::vec2(1,0), glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(0,1), glm::vec2(1,0)
     };
     return uvb_murs;
 }
@@ -86,7 +86,7 @@ std::vector<glm::vec3> Aquarium::get_eau(){
 
 std::vector<glm::vec2> Aquarium::get_uvb_eau(){
     std::vector<glm::vec2> uvb_eau = {
-        glm::vec2(0,0),glm::vec2(0,1),glm::vec2(1,1), glm::vec2(0,0), glm::vec2(1,1), glm::vec2(1,0)
+        glm::vec2(0,0),glm::vec2(1,0),glm::vec2(0,1), glm::vec2(0,1), glm::vec2(1,0), glm::vec2(1,1)
     };
     return uvb_eau;
 }

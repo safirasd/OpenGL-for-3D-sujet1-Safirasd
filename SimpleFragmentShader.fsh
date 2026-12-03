@@ -3,9 +3,10 @@
 in vec2 UV;
 
 uniform sampler2D myTextureSampler;
+uniform float alpha;
 
-out vec3 color;
+out vec4 color;
 
 void main(){
-    color = texture(myTextureSampler,UV).rgb;
+    color = vec4(texture(myTextureSampler,UV).rgb, alpha);
 }
